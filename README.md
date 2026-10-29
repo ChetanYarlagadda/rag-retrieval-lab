@@ -207,7 +207,7 @@ app/              FastAPI + Pydantic search service
 scripts/          run_pipeline.py (all experiments), make_figures.py
 notebooks/        analysis.ipynb, the full walkthrough with tables
 reports/          figures/ and results/ (every number quoted above)
-tests/            pytest suite (metrics, fusion, chunking, statistics, BM25, API)
+tests/            pytest suite (metrics, fusion, chunking, statistics, BM25, FAISS indexes, API)
 .github/          CI: pyflakes + pytest on every push (CPU-only, no data or model downloads)
 ```
 
