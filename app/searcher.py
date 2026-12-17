@@ -28,6 +28,21 @@ class Searcher(Protocol):
     def search(self, query: str, k: int, rerank: bool) -> list[Hit]: ...
 
 
+def hybrid_candidates(sparse: np.ndarray, dense: np.ndarray, n: int) -> np.ndarray:
+    """Document indices to fuse: BM25's top-n matches plus the dense top-n.
+
+    Built the way the benchmark builds them (`run_pipeline.candidate_scores`): a
+    document with BM25 score 0 shares no term with the query and is not a BM25
+    candidate, as in `BM25Retriever.search`. Padding the BM25 list to n with such
+    documents would add arbitrary low-scoring candidates whose dense scores widen
+    the min-max range, so the API would rank differently from the benchmarked hybrid.
+    """
+    top_sparse = np.argsort(-sparse, kind="stable")[:n]
+    top_sparse = top_sparse[sparse[top_sparse] > 0]
+    top_dense = np.argsort(-dense, kind="stable")[:n]
+    return np.union1d(top_sparse, top_dense)
+
+
 class HybridSearcher:
     """In-memory hybrid retriever: weighted BM25 + dense fusion, then an optional
     cross-encoder rerank of the first `rerank_depth` fused candidates."""
@@ -59,7 +74,7 @@ class HybridSearcher:
         sparse = self.bm25.scores(query)
         dense = self.doc_emb @ self.embedder.encode_queries([query])[0]
         n = self.candidates
-        cand = np.union1d(np.argsort(-sparse)[:n], np.argsort(-dense)[:n])
+        cand = hybrid_candidates(sparse, dense, n)
         ids = [self.doc_ids[i] for i in cand]
         fused = weighted_fusion(
             {"q": dict(zip(ids, dense[cand].tolist()))},
