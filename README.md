@@ -1,6 +1,27 @@
-# RAG Retrieval Lab
+<!-- header:start -->
+<div align="center">
+
+<img src=".github/assets/banner.png" alt="Which retrieval choices improve a RAG system? BM25, embeddings, hybrid fusion, reranking and index type, each tested alone on three BEIR corpora." width="100%">
+
+<br>
 
 [![CI](https://github.com/ChetanYarlagadda/rag-retrieval-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ChetanYarlagadda/rag-retrieval-lab/actions/workflows/ci.yml)
+![data: BEIR](https://img.shields.io/badge/data-BEIR-1b1b1f?style=flat-square)
+![search: BM25 + FAISS](https://img.shields.io/badge/search-BM25_%2B_FAISS-1b1b1f?style=flat-square)
+![API: FastAPI](https://img.shields.io/badge/API-FastAPI-1b1b1f?style=flat-square)
+![tracking: MLflow](https://img.shields.io/badge/tracking-MLflow-1b1b1f?style=flat-square)
+[![license: MIT](https://img.shields.io/badge/license-MIT-1b1b1f?style=flat-square)](LICENSE)
+
+**[Key findings](#key-findings)** · **[Results](#results)** · **[Method](#method)** · **[Reproduce](#reproduce)**
+
+</div>
+<!-- header:end -->
+
+## What this is
+
+Many AI assistants answer questions by first searching a document collection, then passing the best matches to a language model (this is called RAG). This project measures which search settings matter, changing one at a time on finance, medical and science documents.
+
+Every setting is tuned on one set of questions and reported on another, with significance tests. **A tuned mix of keyword and embedding search was the best first stage on every corpus**, and **two widely used rerankers made results worse**.
 
 **Which retrieval choices actually improve a RAG system?** This is a controlled, significance-tested benchmark of
 the decisions every retrieval-augmented generation pipeline has to make: BM25 vs dense embeddings, which embedding
@@ -214,3 +235,9 @@ tests/            pytest suite (metrics, fusion, chunking, statistics, BM25, FAI
 ## License
 
 MIT; see [LICENSE](LICENSE). Datasets and models keep their own licenses.
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://chetansaiyarlagadda.com">Chetan Sai Yarlagadda</a> · <a href="https://github.com/ChetanYarlagadda">more projects</a></sub>
+</div>
